@@ -8,7 +8,7 @@
 |Global|https://github.com/laqieer/FEBuilderGBA/releases/latest|https://nightly.link/laqieer/FEBuilderGBA/workflows/msbuild/master|
 |China mainland|https://gitee.com/laqieer/FEBuilderGBA/releases/latest|https://gitee.com/laqieer/FEBuilderGBA/gitee_go/pipelines?tab=release|
 ## Auto Updater
-*Note: auto updater only supports China mainland URL of Release instead of Nightly Build, so you need to update manually from Nightly Build mirror.*
+*Note: auto updater only supports China mainland URL of Release instead of Nightly Build, so you need to update manually from China mainland URL of Nightly Build.*
 |UI Language|Switch between Release & Nightly Build|Switch Release URL Region|
 |---|---|---|
 |English|![image](https://github.com/user-attachments/assets/2d5ef0c8-d8d2-4395-a576-7cf30e55a5f1)|![image](https://github.com/user-attachments/assets/84f37326-1449-4c68-be8d-8c5ac9ce2285)|
