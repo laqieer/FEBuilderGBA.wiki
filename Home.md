@@ -1,3 +1,35 @@
-Welcome to the FEBuilderGBA wiki!
+# FEBuilderGBA Wiki
 
-[Archive of old wiki](https://laqieer.github.io/dw.ngmansion.xyz/)
+Welcome to the **FEBuilderGBA** wiki — the comprehensive ROM hacking suite for the Fire Emblem GBA trilogy.
+
+## Quick Links
+
+- [Getting Started](Getting-Started) — How to download, install, and open your first ROM
+- [Editors Reference](Editors) — Overview of all editor categories
+- [Command-Line Interface](Command-Line-Interface) — CLI usage for automation and scripting
+- [Release vs Nightly Build](Release-vs-Nightly-Build) — Which build to use
+
+## Supported Games
+
+| Game | Region | ROM ID |
+|------|--------|--------|
+| Fire Emblem: The Binding Blade (FE6) | Japan | FE6 |
+| Fire Emblem: The Blazing Blade (FE7) | Japan | FE7J |
+| Fire Emblem: The Blazing Blade (FE7) | US/International | FE7U |
+| Fire Emblem: The Sacred Stones (FE8) | Japan | FE8J |
+| Fire Emblem: The Sacred Stones (FE8) | US/International | FE8U |
+
+## Platforms
+
+- **Windows** — Full-featured WinForms GUI (.NET 9.0)
+- **Cross-platform** — Avalonia GUI preview (Linux, macOS, Windows)
+- **CLI** — Command-line tools for all platforms
+
+## Community
+
+- [GitHub Discussions](https://github.com/laqieer/FEBuilderGBA/discussions) — Ask questions and share projects
+- [GitHub Issues](https://github.com/laqieer/FEBuilderGBA/issues) — Report bugs and request features
+
+## Archive
+
+- [Archive of old wiki](https://laqieer.github.io/dw.ngmansion.xyz/)
