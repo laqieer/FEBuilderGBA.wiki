@@ -40,11 +40,19 @@ Screenshots are captured at full screen resolution (3240x2160) and scaled to max
 - Catches visual bugs (wrong colors, misaligned layout, missing images)
 - Works for all 356 Avalonia views without any code changes
 
+### Known Issues
+
+- **Window focus is unreliable:** `focus_window` often fails with "Access denied" or "No error message available" when the terminal (Claude Code) holds foreground lock. Clicking the window title bar sometimes helps, but keyboard input may still route to the terminal instead of the Avalonia app.
+- **High-DPI coordinate mismatch:** On 200%+ DPI displays, the window rect reported by `find_window` is in physical pixels while `click`/`type_text` operate in logical pixels. The 2.7x scale factor must be applied manually, and miscalculation causes clicks to miss targets.
+- **Black screenshots:** `screenshot` can return all-black images when the Avalonia window is behind other windows or on a secondary monitor. `focus_window` does not reliably bring it to front.
+- **Overall flakiness:** Due to the above, MCP GUI validation is **not reliable enough for CI-blocking proof**. It works best as a manual-assist tool where a developer can intervene when focus/DPI issues occur. For automated proof, export tile sheet / frame PNGs programmatically instead.
+
 ### Limitations
 
 - Pixel-level comparison can be flaky with font rendering differences
 - Cannot assert exact numeric values without OCR (rely on visual inspection)
 - Slower than structural queries (screenshot + network round-trip)
+- **Flaky on high-DPI / multi-window setups** — see Known Issues above
 
 ## Approach 2: PowerShell UI Automation
 
@@ -92,6 +100,13 @@ The entire Unit Editor content is **invisible** to UI Automation:
 - Scriptable for CI/CD pipelines (headless capable)
 - Fast queries once the tree is built
 
+### Known Issues
+
+- **Window focus is unreliable:** `focus_window` often fails with "Access denied" or "No error message available" when the terminal (Claude Code) holds foreground lock. Clicking the window title bar sometimes helps, but keyboard input may still route to the terminal instead of the Avalonia app.
+- **High-DPI coordinate mismatch:** On 200%+ DPI displays, the window rect reported by `find_window` is in physical pixels while `click`/`type_text` operate in logical pixels. The 2.7x scale factor must be applied manually, and miscalculation causes clicks to miss targets.
+- **Black screenshots:** `screenshot` can return all-black images when the Avalonia window is behind other windows or on a secondary monitor. `focus_window` does not reliably bring it to front.
+- **Overall flakiness:** Due to the above, MCP GUI validation is **not reliable enough for CI-blocking proof**. It works best as a manual-assist tool where a developer can intervene when focus/DPI issues occur. For automated proof, export tile sheet / frame PNGs programmatically instead.
+
 ### Limitations
 
 - **Blind to all editor content** in current state
@@ -114,12 +129,13 @@ The entire Unit Editor content is **invisible** to UI Automation:
 
 ## Recommendation
 
-**Use MCP Computer Use** as the primary GUI validation method for this project.
+**Use MCP Computer Use** as a manual-assist GUI validation tool, with programmatic PNG export as fallback proof.
 
 - Most validations are **visual** (portrait rendering, map display, color accuracy)
 - Works out of the box with **zero code changes** to Avalonia views
 - Validates the **actual user experience**, not just the element tree
 - Already configured in `.mcp.json` and ready to use
+- **Caveat:** Flaky on high-DPI displays and multi-window setups — window focus and keyboard routing are unreliable. When MCP cannot capture the Avalonia window, use programmatic PNG export (e.g., `IImage.Save()`) as screenshot proof instead.
 
 **Use PowerShell UI Automation** only for:
 - Status bar assertions (ROM version, file size)
