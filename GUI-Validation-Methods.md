@@ -126,7 +126,7 @@ The entire Unit Editor content is **invisible** to UI Automation:
 - Main menu structure verification (expander presence)
 - Future: if `AutomationProperties.AutomationId` is added to editor controls
 
-**Future path for CI-driven UI tests:**
+**Future path for CI-driven UI tests:** (tracked in [#243](https://github.com/laqieer/FEBuilderGBA/issues/243))
 1. Add `AutomationProperties.AutomationId` incrementally to editor .axaml views
 2. Or use Avalonia's built-in [headless test framework](https://docs.avaloniaui.net/docs/concepts/headless/) for programmatic UI testing without a display
 
