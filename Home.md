@@ -6,9 +6,14 @@ Welcome to the **FEBuilderGBA** wiki — the comprehensive ROM hacking suite for
 
 - [Getting Started](Getting-Started) — How to download, install, and open your first ROM
 - [Editors Reference](Editors) — Overview of all editor categories
-- [Avalonia GUI](Avalonia-GUI) — Cross-platform GUI for Linux, macOS, and Windows
 - [Command-Line Interface](Command-Line-Interface) — CLI usage for automation and scripting
 - [Release vs Nightly Build](Release-vs-Nightly-Build) — Which build to use
+
+## Development
+
+- [GUI Validation Methods](GUI-Validation-Methods) — MCP Computer Use vs PowerShell UI Automation comparison
+- [Avalonia GUI](Avalonia-GUI) — Cross-platform Avalonia frontend details
+- [Development Notes](Development-Notes) — Notes for contributors
 
 ## Supported Games
 
