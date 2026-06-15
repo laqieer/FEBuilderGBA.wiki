@@ -12,6 +12,9 @@ Download the CLI or Avalonia package for your platform:
 - `cli-linux-x64` / `cli-osx-arm64` / `cli-win-x64`
 - `avalonia-linux-x64` / `avalonia-osx-arm64` / `avalonia-win-x64`
 
+### Android (experimental)
+There is an experimental native Android build of the Avalonia GUI. It is opt-in (not in a standard release package yet) — see [Native Android](Native-Android) for how to build the APK.
+
 ## Opening a ROM
 
 1. Launch FEBuilderGBA

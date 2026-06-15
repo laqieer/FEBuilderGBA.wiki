@@ -66,3 +66,55 @@ FEBuilderGBA.CLI [options]
 --rom=rom.gba --songexchange             # Song data exchange
 --rom=rom.gba --convertmap1picture       # Convert map to image
 ```
+
+## Decomp project mode
+
+FEBuilderGBA can treat a decompilation **source tree** as the source of truth instead of a `.gba` binary. Open the *project directory* with `--project=<dir>`; the built ROM is loaded only as a read-only preview and edits are written back to the owning C struct / JSON source element. See [Decomp Project Mode](Decomp-Project-Mode) for the end-to-end workflow.
+
+```bash
+# Open a decomp project and show its mode badge / metadata
+--rom-info --project=decomp/
+
+# Resolve a ROM address to a source symbol (name / source artifact / offset)
+--resolve-addr=0x08012345 --project=decomp/
+
+# Advisory diff-to-source migration: classify built-vs-edited ROM changes
+--migrate-diff --project=decomp/ --rom2=edited.gba --out=migrate.tsv
+
+# Source-backed table write: rewrite the owning C/JSON element (not the ROM)
+--write-source --project=decomp/ --table=items --id=1 --field=might --value=0x0A
+--write-source --project=decomp/ --table=units --id=1 --field=hp --value=18 --field=pow --value=7
+
+# Export a ROM asset into the source tree (palette / graphics / map / text)
+--export-asset --kind=palette --rom=rom.gba --addr=0x5524 --out=gfx/palette.pal
+--export-asset --kind=map --rom=rom.gba --addr=0x200000 --out=map/chapter1.mar
+
+# Validate an import asset on disk (read-only — never mutates the ROM)
+--validate-asset --kind=graphics --in=gfx/tiles.png
+
+# Run the manifest build command (explicit opt-in via --yes) and reload
+--build-project --project=decomp/ --reload --yes
+
+# Print the round-trip coverage matrix (source-backed / exporter / preview / manual / ROM-only)
+--decomp-audit --format=md --out=docs/decomp-coverage.md
+
+# Bridge Nightmare .nmm table schemas <-> decomp manifest table defs
+--nmm-to-manifest --in=items.nmm --table=items --out=items.tables.json
+--manifest-to-nmm --project=decomp/ --table=items --out=items.nmm
+```
+
+| Command | Purpose |
+|---------|---------|
+| `--project=<dir>` | Open a decomp project directory; load its built ROM as a preview (combine with other commands) |
+| `--resolve-addr=<hex>` | Resolve an address to a project symbol (requires `--project`) |
+| `--migrate-diff` | Classify built-vs-edited ROM changes (requires `--project`, `--rom2`; advisory / read-only) |
+| `--write-source` | Rewrite the owning C/JSON source element (requires `--project`, `--table`, `--id`, `--field`/`--value`) |
+| `--export-asset` | Export a ROM asset to a source-tree path (`--kind=graphics\|palette\|map\|text`) |
+| `--validate-asset` | Structurally validate an import asset on disk (never mutates the ROM) |
+| `--build-project` | Run the manifest build command (gated behind `--yes`; optional `--reload`) |
+| `--decomp-audit` | Print the decomp round-trip coverage matrix (no ROM) |
+| `--nmm-to-manifest` / `--manifest-to-nmm` | Bridge Nightmare `.nmm` schemas ↔ manifest table defs |
+
+## Android
+
+There is no separate Android *CLI* — the Android port is a **native GUI** build of the Avalonia frontend. See [Native Android](Native-Android) and [`docs/ANDROID.md`](https://github.com/laqieer/FEBuilderGBA/blob/master/docs/ANDROID.md) for building the APK. The CLI itself runs on any platform with the .NET 9 runtime.

@@ -2,6 +2,8 @@
 
 FEBuilderGBA provides specialized editors for every aspect of the Fire Emblem GBA games.
 
+> Working from a decompilation source tree? In [Decomp Project Mode](Decomp-Project-Mode) many of these editors (items, units/characters, classes, map/chapter, supports) write their changes back to the owning C struct / JSON source element instead of mutating the ROM. Run `--decomp-audit` for the authoritative per-editor coverage matrix.
+
 ## Units & Characters
 
 | Editor | Description |
