@@ -6,6 +6,7 @@ Welcome to the **FEBuilderGBA** wiki — the comprehensive ROM hacking suite for
 
 - [Getting Started](Getting-Started) — How to download, install, and open your first ROM
 - [Editors Reference](Editors) — Overview of all editor categories
+- [Skill Systems (FE8)](Skill-Systems) — Add the community skills engine to unlock the Skill/Spell editors
 - [Command-Line Interface](Command-Line-Interface) — CLI usage for automation and scripting
 - [Decomp Project Mode](Decomp-Project-Mode) — Use a decompilation source tree as the source of truth
 - [Native Android](Native-Android) — Experimental native Android (Avalonia) port
