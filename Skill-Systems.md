@@ -4,9 +4,9 @@ The **Skill System** is a community engine hack that adds a full skills/abilitie
 
 Several FEBuilderGBA editors are **Skill‑System‑gated** — they only show data once a Skill System is installed. If one of these looks empty on a vanilla ROM, install a Skill System (below) first:
 
-- **FE8 Spell Menu Extends** — the extended in‑battle magic/spell menu entries
+- **Spell Menu Extensions** — the extended in‑battle magic/spell menu entries
 - **Skill** editors (skill assignment, skill config, learn‑on‑level‑up)
-- **Item Effectiveness (SkillSystems Rework)** — the reworked anti‑class effectiveness tables
+- **Effectiveness (Skill Systems Rework)** — the reworked anti‑class effectiveness tables
 
 ## Recommended sources
 
@@ -14,7 +14,7 @@ Several FEBuilderGBA editors are **Skill‑System‑gated** — they only show d
 |---|---|---|---|---|
 | **FE8U** (US / International) | [FireEmblemUniverse/SkillSystem_FE8](https://github.com/FireEmblemUniverse/SkillSystem_FE8) | Event Assembler buildfile (ASM) | v1.2.2 | The canonical, widely‑used FE8U Skill System. |
 | **FE8U** | [MokhaLeee/fe8u-cskillsys-kernel](https://github.com/MokhaLeee/fe8u-cskillsys-kernel) | C kernel | v3.3.0‑LTS | A modern, C‑based reimplementation of the skill engine for FE8U. |
-| **FE8J** (Japan) | [ngmansion/FE8N](https://github.com/ngmansion/FE8N) | ROM‑hacking base (ASM) | 20240225 | 「聖魔改造のデファクトスタンダードを目指す物」 — the de‑facto‑standard FE8J hacking base, which bundles the Skill System alongside many other features. |
+| **FE8J** (Japan) | [ngmansion/FE8N](https://github.com/ngmansion/FE8N) | ROM‑hacking base (ASM) | 20240225 | 「聖魔改造のデファクトスタンダードを目指す物」 — the de facto standard FE8J hacking base, which bundles the Skill System alongside many other features. |
 
 ## Installing into your ROM
 
