@@ -11,6 +11,7 @@ Welcome to the **FEBuilderGBA** wiki — the comprehensive ROM hacking suite for
 - [Decomp Project Mode](Decomp-Project-Mode) — Use a decompilation source tree as the source of truth
 - [Native Android](Native-Android) — Experimental native Android (Avalonia) port
 - [Release vs Nightly Build](Release-vs-Nightly-Build) — Which build to use
+- [Finding More Resources Online](MoreData) — Community graphics, music, and animation resources
 
 ## Development
 
