@@ -18,10 +18,10 @@ FEBuilderGBA.CLI [options]
 
 ### ROM Operations
 ```bash
---rom=rom.gba --lint              # Run lint validation
---rom=rom.gba --rebuild           # Rebuild/defragment ROM
---rom=rom.gba --makeups           # Create UPS patch
---rom=rom.gba --applyups=patch.ups  # Apply UPS patch
+--lint --rom=rom.gba                                   # Run lint validation
+--rebuild --rom=modified.gba --fromrom=original.gba    # Rebuild/defragment ROM
+--makeups=patch.ups --rom=modified.gba [--fromrom=original.gba]  # Create UPS patch
+--applyups=output.gba --rom=original.gba --patch=patch.ups       # Apply UPS patch
 ```
 
 ### Text Export/Import
@@ -61,11 +61,24 @@ FEBuilderGBA.CLI [options]
 
 ### Other
 ```bash
---rom=rom.gba --disasm [params]          # Disassembly
---rom=rom.gba --pointercalc=0x12345      # Pointer calculation
---rom=rom.gba --songexchange             # Song data exchange
---rom=rom.gba --convertmap1picture       # Convert map to image
+--disasm=out.asm --rom=rom.gba                                      # Disassemble code to a file
+--pointercalc --rom=source.gba --target=target.gba --address=0x12345  # Search pointer references across two ROMs
+--songexchange --rom=dest.gba --fromrom=source.gba --fromsong=0x1A --tosong=0x1A  # Copy a song between ROMs
+--convertmap1picture --in=map.png --outImg=tiles.bin --outTSA=tsa.bin  # Convert an image to map tiles + TSA
 ```
+
+### More commands
+
+The CLI exposes **67 commands** in total. Beyond the ones above, the major families are:
+
+- **ROM info / validation:** `--rom-info`, `--checksum`, `--repair-header`, `--diff`, `--lint-oam`, `--freespace`, `--hex-dump`
+- **Graphics:** `--render-portrait`, `--export-portrait-all`, `--import-portrait`(`-all`), `--generate-font`, `--export-palette`, `--import-palette`
+- **Audio:** `--export-midi`, `--import-midi`
+- **Events / animation:** `--disasm-event`, `--compile-event`, `--export-battle-anime`, `--import-battle-anime`
+- **Patches:** `--apply-patch`, `--uninstall-patch`, `--list-patches`, `--list-resources`
+- **Data / text:** `--search-text`, `--text-refs`, `--export-map-settings`, `--list-tables`, `--resolve-names`, `--expand-table`, `--merge3`, `--lz77`
+
+Run `FEBuilderGBA.CLI --help` for the full list, or see [`docs/cli-reference.md`](https://github.com/laqieer/FEBuilderGBA/blob/master/docs/cli-reference.md) for the per-command reference.
 
 ## Decomp project mode
 

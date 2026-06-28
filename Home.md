@@ -32,7 +32,7 @@ Welcome to the **FEBuilderGBA** wiki — the comprehensive ROM hacking suite for
 ## Platforms
 
 - **Windows** — Full-featured WinForms GUI (.NET 9.0)
-- **Cross-platform** — Avalonia GUI preview (Linux, macOS, Windows)
+- **Cross-platform** — Avalonia GUI (Linux, macOS, Windows) — broad WinForms parity (~93%), still maturing
 - **CLI** — Command-line tools for all platforms
 
 ## Community

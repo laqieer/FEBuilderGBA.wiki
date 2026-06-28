@@ -14,6 +14,7 @@ This is the opposite workflow from classic ROM mode: in classic mode the `.gba` 
 | Resolve address | `--resolve-addr=<hex>` | Map a ROM address to a source symbol (name / source artifact / offset) |
 | Diff-to-source | `--migrate-diff` | Classify built-vs-edited ROM changes by symbol/category/confidence (advisory) |
 | Write to source | `--write-source` | Rewrite the owning C-struct / JSON element instead of mutating the ROM |
+| Write a shop list | `--write-shop` | Rewrite the owning `u16` `ITEM_NONE`-terminated shop list in source |
 | Export an asset | `--export-asset` | Dump a ROM asset to a source-tree path (palette / graphics / map / text) |
 | Validate an asset | `--validate-asset` | Structurally validate an import asset on disk (never touches the ROM) |
 | Build & reload | `--build-project [--reload] [--yes]` | Run the manifest build command (explicit opt-in) and reload the rebuilt ROM |
@@ -74,11 +75,20 @@ FEBuilderGBA.CLI --migrate-diff --project=decomp/ --rom2=edited.gba --out=migrat
 - **Multi-field** edits in one call — repeat `--field`/`--value` pairs.
 - **Churn-free minimal diffs** — only the changed initializer element is rewritten.
 - Marks the project as **"needs rebuild"** after a write.
-- **Unsupported / pointer-like fields** fall back to **ROM-only / manual** (they aren't silently written); **shops** are ROM-only.
+- **Unsupported / pointer-like fields** fall back to **ROM-only / manual** (they aren't silently written). **Shops** are source-backed via the separate [`--write-shop`](#shop-list-source-writer---write-shop) command when the shop's ROM address resolves to a manifest `u16`-list owner (both literal raw-hex and symbolic `ITEM_*` item-id-only lists); otherwise they degrade to `--export-asset --kind=shop` / manual.
 
 ```bash
 FEBuilderGBA.CLI --write-source --project=decomp/ --table=items --id=1 --field=might --value=0x0A
 FEBuilderGBA.CLI --write-source --project=decomp/ --table=units --id=1 --field=hp --value=18 --field=pow --value=7
+```
+
+## Shop list source writer (`--write-shop`)
+
+Shops are a variable-length `u16` `ITEM_NONE`-terminated list with no fixed struct owner, so they are written by their own command rather than `--write-source`. `--write-shop` rewrites the **owning source list in place** when the shop's ROM address (or symbol) resolves to a manifest `u16`-list owner — handling both literal raw-hex lists and the symbolic `ITEM_*` item-id-only form (`include/constants/items.h` is consulted for the id↔macro map). When no owner resolves it reports *not owned* (exit 2) and you degrade to `--export-asset --kind=shop` / manual.
+
+```bash
+FEBuilderGBA.CLI --write-shop --project=decomp/ --symbol=ItemList_WM_FluornArmory --items=0x01:5,0x02:3
+FEBuilderGBA.CLI --write-shop --project=decomp/ --shop-addr=0xB2A18 --items=0x16:1
 ```
 
 ## Asset export to the source tree
@@ -88,9 +98,15 @@ FEBuilderGBA.CLI --write-source --project=decomp/ --table=units --id=1 --field=h
 | `--kind` | Output |
 |----------|--------|
 | `palette` | JASC `.pal` |
-| `graphics` | indexed PNG (always 4bpp/8bpp indexed) |
+| `graphics` | indexed PNG (4bpp/8bpp indexed) |
 | `map` | `.mar` (always LZ77-decompressed, with a `.mar.json` sidecar) |
-| `text` | `texts.txt` |
+| `mapchange` | raw `u16` map-change overlay tile block (`.change` + `.change.json`) |
+| `mapanime2pal` | raw `u16` map tile-animation-2 palette block |
+| `mapanime1gfx` | raw 4bpp map tile-animation-1 graphics block |
+| `objtiles` | LZ77-decompressed 4bpp OBJ tile payload |
+| `mapchipconfig` | LZ77-decompressed chipset TSA/config payload |
+| `text` | directory (`--out` = dir) containing `texts.txt` + `textdefs.txt` |
+| `shop` | shop item list (EA migration artifact) |
 
 Music, portrait, and battle-animation assets are exported via the existing dedicated commands (`--export-midi`, `--export-portrait-all`, `--export-battle-anime`).
 
@@ -101,7 +117,7 @@ FEBuilderGBA.CLI --export-asset --kind=map --rom=rom.gba --addr=0x200000 --out=m
 
 ## Asset import validation
 
-`--validate-asset` structurally validates a source-tree graphics / palette / portrait / icon / map asset **before** you wire it into a rebuild. It is strictly **read-only — it never mutates the ROM** — and reports actionable `ERROR` / `WARN` findings so a bad asset is caught at desk rather than at build time.
+`--validate-asset` structurally validates a source-tree graphics / palette / portrait / icon / map / mapchange / mapanime2pal / mapanime1gfx / objtiles / mapchipconfig / portrait-package asset **before** you wire it into a rebuild. It is strictly **read-only — it never mutates the ROM** — and reports actionable `ERROR` / `WARN` findings so a bad asset is caught at desk rather than at build time.
 
 ```bash
 FEBuilderGBA.CLI --validate-asset --kind=graphics --in=gfx/tiles.png
@@ -119,13 +135,15 @@ FEBuilderGBA.CLI --build-project --project=decomp/ --reload --yes
 
 `--decomp-audit` prints the maintained matrix of how each editor behaves in decomp mode. Categories:
 
-| Coverage | Meaning |
+The Coverage column prints the tier enum name; the meanings are:
+
+| Coverage (enum) | Meaning |
 |----------|---------|
-| **source-backed** | Edits rewrite the owning C/JSON source element (`--write-source`) |
-| **exporter** | Asset is dumped to the source tree (`--export-asset` / existing exporters) |
-| **import-preview** | The GUI previews an import but final apply is ROM-side |
-| **manual** | No automated source path yet — edit the source by hand |
-| **ROM-only** | Pointer-like / unsupported in source; only the ROM is written |
+| **SourceBackedWriter** | Edits rewrite the owning C/JSON source element (`--write-source` / `--write-shop`) |
+| **SourceTreeExporter** | Asset is dumped to the source tree (`--export-asset` / existing exporters) |
+| **ImportPreviewOnly** | The GUI previews an import but final apply is ROM-side |
+| **ManualMigration** | No automated source path yet — edit the source by hand |
+| **RomOnlyUnsupported** | Pointer-like / unsupported in source; only the ROM is written |
 
 ```bash
 FEBuilderGBA.CLI --decomp-audit --format=md --out=docs/decomp-coverage.md
@@ -149,7 +167,8 @@ FEBuilderGBA.CLI --manifest-to-nmm --project=decomp/ --table=items --out=items.n
 |------|------------------|
 | Items, units/characters, classes, map/chapter, support (units/attributes/talks) | **source-backed** via `--write-source` |
 | Palette, graphics, map, text assets | **exporter** via `--export-asset` (+ existing exporters for music/portrait/battle-anim) |
-| Pointer-like / unsupported struct fields, shops | **ROM-only / manual** |
+| Shops (item lists) | **source-backed** via `--write-shop` when the list resolves to a manifest `u16`-list owner; else `--export-asset --kind=shop` / manual |
+| Pointer-like / unsupported struct fields | **ROM-only / manual** |
 | Address lookups | resolved against project `.map`/ELF/`.sym`/JSON, layered over shipped symbols |
 
 Run `--decomp-audit` for the authoritative, always-current matrix.

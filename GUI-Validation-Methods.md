@@ -38,7 +38,7 @@ Screenshots are captured at full screen resolution (3240x2160) and scaled to max
 - Zero setup beyond existing MCP server
 - Validates what the **user actually sees**
 - Catches visual bugs (wrong colors, misaligned layout, missing images)
-- Works for all 356 Avalonia views without any code changes
+- Works for all 357 Avalonia views without any code changes
 
 ### Known Issues
 
@@ -110,7 +110,7 @@ The entire Unit Editor content is **invisible** to UI Automation:
 ### Limitations
 
 - **Blind to all editor content** in current state
-- Requires adding `AutomationProperties.AutomationId` to hundreds of controls across 356 views
+- Requires adding `AutomationProperties.AutomationId` to hundreds of controls across 357 views
 - Avalonia's UI Automation is less mature than WinForms
 
 ## Side-by-Side Comparison

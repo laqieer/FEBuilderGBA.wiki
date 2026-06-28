@@ -6,9 +6,9 @@ This page collects community resources you can use to find **new graphics, music
 
 ## Music / Sound Resources
 
-- **FE-Repo-Music** — a sister repository to the FEGBA Graphics Repo, focused on music preview files.
-  https://github.com/Klokinator/FE-Repo-Music
-- **Music Repository (song7z archives)** — community-collected song packs distributed as `song7z` archives that can be imported via the Song Table editor.
+- **FE-Repo-Music-No-Preview** — a sister repository to the FEGBA Graphics Repo: a no-preview mirror of community music files that can be imported via the **FE-Repo-Music** button on the Song editors (it is the submodule the app uses).
+  https://github.com/laqieer/FE-Repo-Music-No-Preview
+- **Music Repository (7z song packs)** — community-collected song packs distributed as 7z archives; music is imported via the **Song Track Editor → Import Music File** path (or the FE-Repo-Music button on the Song editors).
   See the FEUniverse forum thread below for the current download.
 
 ## Graphics Resources

@@ -55,7 +55,7 @@ Once a ROM is loaded, you'll see the main editor list. Common starting points:
 ## Creating a Patch
 
 To share your hack without distributing the full ROM:
-1. Go to **Tools** or use the CLI: `FEBuilderGBA.CLI --makeups --rom=rom.gba`
+1. Go to **Tools** or use the CLI: `FEBuilderGBA.CLI --makeups=patch.ups --rom=rom.gba`
 2. This creates a `.ups` patch file
 3. Others can apply the patch to a clean ROM
 

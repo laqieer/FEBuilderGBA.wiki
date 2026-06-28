@@ -57,9 +57,9 @@ Every view (`.axaml`) has a corresponding ViewModel (`.cs`). All ViewModels inhe
 
 ```
 FEBuilderGBA.Avalonia/
-+-- Views/           # 354 AXAML view files
++-- Views/           # 357 AXAML view files
 +-- ViewModels/      # 367 ViewModel classes
-+-- Controls/        # 2 shared reusable controls
++-- Controls/        # 7 shared reusable controls
 +-- Services/        # Platform services (undo, dialogs, image export/import)
 +-- Dialogs/         # File/message dialog helpers
 +-- App.axaml        # Application entry point
@@ -72,6 +72,10 @@ FEBuilderGBA.Avalonia/
 |---------|-------------|
 | `AddressListControl` | Reusable list for ROM address entries with selection and navigation |
 | `GbaImageControl` | Reusable GBA image display control with zoom and palette support |
+| `BitFlagPanel` | Reusable 8/16/32-bit flag toggle panel |
+| `EditorTopBar` / `EditorTopBarWithInputs` | Shared editor top bar (Jump / Pick / navigation) |
+| `IconPreviewControl` | Reusable icon / wait-icon preview control |
+| `IdFieldControl` | Type-ID field: label + NumericUpDown + name preview + Jump + Pick (#366) |
 
 ### Key Services
 
@@ -90,14 +94,16 @@ FEBuilderGBA.Avalonia/
 
 ### Pick-and-Return Navigation
 
-Six editors implement `IPickableEditor` for cross-reference navigation:
+Eight editors implement `IPickableEditor` for cross-reference navigation:
 
 - ClassEditor
+- ClassFE6
 - PortraitViewer
 - ItemEditor
+- ItemFE6
 - UnitEditor
 - SongTable
-- ItemFE6
+- SongTrackImportSelectInstrument
 
 Use `WindowManager.PickFromEditor<T>()` to open an editor and return a selected value.
 
@@ -111,16 +117,16 @@ Use `WindowManager.PickFromEditor<T>()` to open an editor and return a selected 
 | All 5 ROM variants (FE6, FE7J, FE7U, FE8J, FE8U) | Complete |
 | Unit, Class, Item editors | Complete |
 | Map editors (settings, tiles, terrain, style) | Complete |
-| Event script editing (basic) | ~40% |
-| Event conditions | ~45% |
-| Event unit placement | ~50% |
+| Event script editing (viewing + category/template navigation) | ~40% (raw script editing limited) |
+| Event conditions | Complete (write-enabled editor) |
+| Event unit placement | Complete (write-enabled, incl. New Allocation) |
 | AI script editing | Complete |
 | Procs script editing | Complete |
 | Image/portrait viewing and editing | Complete |
 | Portrait rendering and export | Complete |
 | Battle animation sprite metadata | Complete |
 | Audio/song table editing | Complete |
-| MIDI export and parsing | Complete |
+| MIDI export, parsing, and GBA write-back (import → ROM, #972) | Complete |
 | Text viewing and editing | Complete |
 | Text validation and cross-references | Complete |
 | Support conversation editing | Complete |
@@ -128,7 +134,7 @@ Use `WindowManager.PickFromEditor<T>()` to open an editor and return a selected 
 | Hex editor | Complete |
 | Disassembler | Complete |
 | Pointer tools | Complete |
-| Patch manager (browse, install, uninstall) | ~50% |
+| Patch manager (browse, filter, install, uninstall) | Largely complete |
 | Three-way merge | Complete |
 | Undo/redo on all editors | Complete |
 | Stat growth simulation | Complete |
@@ -144,15 +150,14 @@ Use `WindowManager.PickFromEditor<T>()` to open an editor and return a selected 
 
 | Feature | Status | Notes |
 |---------|--------|-------|
-| MIDI to GBA write-back | Not implemented | Can export/parse MIDI but cannot write back to ROM |
-| OAM sprite assembly | Not implemented | Individual sprite tiles cannot be composited into full frames |
+| OAM sprite assembly (battle animation) | Partial | Import-side OAM assembly works (magic / world-map border / battle-anime import via `BattleAnimeOAMImportCore`); a full battle-animation frame editor is not ported |
 | Animation playback | Not implemented | No frame-by-frame animation preview |
 | InputFormRef auto-wiring | Not implemented | WinForms convention-based control linking has no Avalonia equivalent |
 | Emulator memory access (RAM viewer) | Limited | P/Invoke-based, Windows-only in WinForms |
 
 ## Editor Reference by Category
 
-The Avalonia GUI contains **354 AXAML views** across **27 functional categories**. Below is a summary of each category. For the complete view-by-view reference with ViewModel mappings, see [docs/avalonia-forms.md](https://github.com/laqieer/FEBuilderGBA/blob/master/docs/avalonia-forms.md).
+The Avalonia GUI contains **357 AXAML views** across **27 functional categories**. Below is a summary of each category. For the complete view-by-view reference with ViewModel mappings, see [docs/avalonia-forms.md](https://github.com/laqieer/FEBuilderGBA/blob/master/docs/avalonia-forms.md).
 
 ### 1. Application Shell (8 views)
 
@@ -160,7 +165,7 @@ Main window, welcome screen, version info, options, and ROM detection dialogs.
 
 - MainWindow, WelcomeView, VersionView, OptionsView
 - OpenLastSelectedFileView, LogViewerView
-- ErrorUnknownROMView, ErorrUnknownROMView
+- ErrorUnknownROMView
 
 ### 2. Unit & Class Editors (20 views)
 
@@ -362,22 +367,23 @@ Many editors have version-specific variants that automatically activate based on
 
 | Metric | Count |
 |--------|-------|
-| Total AXAML Views | 354 |
+| Total AXAML Views | 357 (`*View.axaml`; 369 `.axaml` incl. controls/dialogs) |
 | Total ViewModels | 367 |
-| Shared Controls | 2 |
+| Shared Controls | 7 |
 | Functional Categories | 27 |
 | Version-Specific Variants | ~25 |
-| IPickableEditor Implementations | 6 |
+| IPickableEditor Implementations | 8 |
+| Write-enabled editors (`IDataVerifiable`) | 176 |
 
 ## Known Limitations
 
-1. **No MIDI write-back** -- MIDI files can be exported and parsed, but writing MIDI data back into the ROM is not yet implemented.
-2. **No OAM sprite assembly** -- Individual sprite tiles cannot be composited into full animation frames.
-3. **No animation playback** -- Frame-by-frame animation preview is not available; only static frames can be viewed.
-4. **No InputFormRef auto-wiring** -- The WinForms convention-based control linking has no Avalonia equivalent. Cross-references are wired manually in ViewModels.
-5. **Emulator memory access is limited** -- The RAM viewer uses Windows P/Invoke and is not portable to Linux/macOS.
-6. **Event script editing is partial (~40%)** -- Basic script viewing and some editing works, but the full WinForms event script editing experience is not yet replicated.
-7. **Patch manager is partial (~50%)** -- Patch browsing, installing, and uninstalling works, but some advanced patch features are still WinForms-only.
+1. **OAM sprite assembly is partial** -- Import-side OAM assembly works (magic / world-map border / battle-anime import via `BattleAnimeOAMImportCore`), but a full battle-animation frame editor is not ported.
+2. **No animation playback** -- Frame-by-frame animation preview is not available; only static frames can be viewed.
+3. **No InputFormRef auto-wiring** -- The WinForms convention-based control linking has no Avalonia equivalent. Cross-references are wired manually in ViewModels.
+4. **Emulator memory access is limited** -- The RAM viewer uses Windows P/Invoke and is not portable to Linux/macOS.
+5. **Raw event-script editing is partial (~40%)** -- Event *conditions* and *unit placement* are fully write-enabled editors, but the raw event-script editor is still primarily a viewer with category/template navigation.
+
+> MIDI→GBA write-back (import → ROM, #972) and patch install/uninstall are now implemented; they are no longer limitations.
 
 ## Further Reading
 
