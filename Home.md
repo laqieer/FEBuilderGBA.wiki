@@ -12,6 +12,7 @@ Welcome to the **FEBuilderGBA** wiki — the comprehensive ROM hacking suite for
 - [Native Android](Native-Android) — Experimental native Android (Avalonia) port
 - [Release vs Nightly Build](Release-vs-Nightly-Build) — Which build to use
 - [Finding More Resources Online](MoreData) — Community graphics, music, and animation resources
+- [Reporting Bugs](Reporting-Bugs) — Use the in-app **Report a Bug** tool (auto-fills version/ROM + screenshot)
 
 ## Development
 
