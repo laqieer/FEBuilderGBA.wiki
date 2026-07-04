@@ -15,6 +15,9 @@ Download the CLI or Avalonia package for your platform:
 ### Android (experimental)
 There is an experimental native Android build of the Avalonia GUI. It is opt-in (not in a standard release package yet) — see [Native Android](Native-Android) for how to build the APK.
 
+### Patch Database (first run)
+A fresh download ships with an **empty** patch database (`config/patch2/`) — the ~44,000 patches you install from the **Patch Manager** are fetched over git on first use. If the Patch Manager shows *"the patch database has not been downloaded yet"*, see **[Patch Database (patch2) Setup & Updates](Patch-Database-Setup)** for the one‑time setup (in‑app or manual).
+
 ## Opening a ROM
 
 1. Launch FEBuilderGBA

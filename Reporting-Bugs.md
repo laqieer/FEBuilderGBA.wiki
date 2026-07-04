@@ -2,6 +2,8 @@
 
 The fastest, most reliable way to report a bug is straight from the app — it gathers your version/ROM info and a screenshot for you, then opens a pre-filled GitHub issue form.
 
+> **Patch Manager shows an error / an empty patch list?** That's usually the fresh‑install state, not a bug — the patch database (`config/patch2/`) is fetched on first use. See **[Patch Database (patch2) Setup & Updates](Patch-Database-Setup)** before reporting.
+
 ## The fastest way: the in-app Report a Bug tool
 
 - **Avalonia GUI** (Windows / Linux / macOS): open **Help → Report a Bug…**
