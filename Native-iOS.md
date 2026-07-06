@@ -59,6 +59,7 @@ See [`docs/IOS.md`](https://github.com/laqieer/FEBuilderGBA/blob/master/docs/IOS
 
 - [`docs/IOS.md`](https://github.com/laqieer/FEBuilderGBA/blob/master/docs/IOS.md) — authoritative, full detail
 - [Native Android](Native-Android) — the sibling mobile head (shares all the runtime seams)
+- [Native Web](Native-Web) — the WebAssembly head (shares the same seams; runs in a browser)
 - [Avalonia GUI](Avalonia-GUI) — the shared cross-platform frontend the iOS head consumes
 - [Getting Started](Getting-Started) — platforms & downloads
 - [Reporting Bugs](Reporting-Bugs) — including the [iOS preview feedback discussion](https://github.com/laqieer/FEBuilderGBA/discussions/1862)

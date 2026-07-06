@@ -47,5 +47,6 @@ See [`docs/ANDROID.md`](https://github.com/laqieer/FEBuilderGBA/blob/master/docs
 
 - [`docs/ANDROID.md`](https://github.com/laqieer/FEBuilderGBA/blob/master/docs/ANDROID.md) — authoritative, full detail
 - [Native iOS](Native-iOS) — the sibling mobile head (shares all the runtime seams)
+- [Native Web](Native-Web) — the WebAssembly head (shares the same seams; runs in a browser)
 - [Avalonia GUI](Avalonia-GUI) — the shared cross-platform frontend the Android head consumes
 - [Getting Started](Getting-Started) — platforms & downloads

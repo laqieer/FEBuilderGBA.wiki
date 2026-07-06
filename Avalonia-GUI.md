@@ -12,6 +12,7 @@ FEBuilderGBA includes a cross-platform GUI built with [Avalonia UI](https://aval
 | macOS | x64 (Intel) | Supported via Rosetta 2 or native build |
 | Android | arm64 / x86_64 | Experimental native APK — builds + emulator-validated render parity (see [Native Android](Native-Android)) |
 | iOS / iPadOS | arm64 | Experimental native `.ipa` — builds on macOS (Xcode 26.5); on-device runtime maturing (see [Native iOS](Native-iOS)) |
+| Web (WebAssembly) | wasm | Experimental — runs in any modern browser, [live on GitHub Pages](https://laqieer.github.io/FEBuilderGBA/) (see [Native Web](Native-Web)) |
 
 ## How to Launch
 
@@ -393,4 +394,5 @@ Many editors have version-specific variants that automatically activate based on
 - [Editors Reference](Editors) -- WinForms editor overview
 - [Native Android](Native-Android) -- Experimental native Android port of this Avalonia GUI
 - [Native iOS](Native-iOS) -- Experimental native iOS / iPadOS port of this Avalonia GUI
+- [Native Web](Native-Web) -- Run this Avalonia GUI in the browser via WebAssembly
 - [Decomp Project Mode](Decomp-Project-Mode) -- Source-tree-backed editing workflow

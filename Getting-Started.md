@@ -18,6 +18,9 @@ There is an experimental native Android build of the Avalonia GUI. Download the 
 ### iOS / iPadOS (experimental)
 There is an experimental native iOS build of the Avalonia GUI. The released `.ipa` (`FEBuilderGBA-ios-unsigned-ipa.zip`) is **unsigned**, so it is **not directly installable** — re-sign it with your own Apple ID via **[AltStore](https://altstore.io/)**, **[Sideloadly](https://sideloadly.io/)**, or Apple Configurator. See [Native iOS](Native-iOS) for details and how to build it yourself.
 
+### Web browser (WebAssembly) — no install
+Just open **<https://laqieer.github.io/FEBuilderGBA/>** in any modern browser — no download or install. Experimental preview: the app + game data download on first load (may take a while). See [Native Web](Native-Web) for details.
+
 ### Patch Database (first run)
 A fresh download ships with an **empty** patch database (`config/patch2/`) — the ~44,000 patches you install from the **Patch Manager** are fetched over git on first use. If the Patch Manager shows *"the patch database has not been downloaded yet"*, see **[Patch Database (patch2) Setup & Updates](Patch-Database-Setup)** for the one‑time setup (in‑app or manual).
 

@@ -12,6 +12,7 @@ Welcome to the **FEBuilderGBA** wiki — the comprehensive ROM hacking suite for
 - [Decomp Project Mode](Decomp-Project-Mode) — Use a decompilation source tree as the source of truth
 - [Native Android](Native-Android) — Experimental native Android (Avalonia) port
 - [Native iOS](Native-iOS) — Experimental native iOS / iPadOS (Avalonia) port
+- [Native Web](Native-Web) — Run in the browser via WebAssembly (**[live](https://laqieer.github.io/FEBuilderGBA/)**)
 - [Release vs Nightly Build](Release-vs-Nightly-Build) — Which build to use
 - [Finding More Resources Online](MoreData) — Community graphics, music, and animation resources
 - [Reporting Bugs](Reporting-Bugs) — Use the in-app **Report a Bug** tool (auto-fills version/ROM + screenshot)
@@ -37,6 +38,7 @@ Welcome to the **FEBuilderGBA** wiki — the comprehensive ROM hacking suite for
 - **Windows** — Full-featured WinForms GUI (.NET 9.0) — **stable; bug fixes only**
 - **Cross-platform desktop** — Avalonia GUI (Linux, macOS, Windows) — broad WinForms parity (~93%), still maturing — **preview; receives all new GUI features**
 - **Mobile** — native **[Android](Native-Android)** (`.apk`) and **[iOS / iPadOS](Native-iOS)** (`.ipa`) builds of the Avalonia GUI — **experimental preview** (build-validated; on-device runtime maturing)
+- **Web** — **[browser build via WebAssembly](Native-Web)**, live at **<https://laqieer.github.io/FEBuilderGBA/>** — **experimental preview**
 - **CLI** — Command-line tools for all desktop platforms
 
 > **GUI strategy:** the WinForms GUI is stable (bug fixes only); all new GUI
