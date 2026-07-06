@@ -30,6 +30,15 @@ No app handy, or a crash before the GUI loads? Go to **Issues → New issue → 
 - **Attach the screenshot to GitHub** (drag-and-drop), not an external Doc/Imgur link — external images expire and can't always be viewed by maintainers.
 - **Never attach your ROM (`.gba`).** If you need to share diagnostics, use **File → Problem Report Tool** to create a `report.7z` — it contains your version + CRC32, **not** the ROM — and attach that.
 
+## Mobile preview (Android / iOS)
+
+The native **[Android](Native-Android)** and **[iOS](Native-iOS)** builds of the Avalonia GUI are **experimental previews**, and they each have a dedicated discussion for collecting real-device bug reports and feedback:
+
+- **Android** → [Android — Avalonia GUI (native preview) discussion](https://github.com/laqieer/FEBuilderGBA/discussions/1861)
+- **iOS / iPadOS** → [iOS — Avalonia GUI (native preview) discussion](https://github.com/laqieer/FEBuilderGBA/discussions/1862)
+
+When reporting a mobile bug, include your **device + OS version**, the **release (`ver_*`) you installed**, how you installed it (for iOS: AltStore / Sideloadly / Apple Configurator), the **ROM version** if relevant, clear **steps to reproduce**, and a **screenshot / screen recording**.
+
 ## Questions vs. bugs
 
 - **Usage questions** → [Q&A Discussions](https://github.com/laqieer/FEBuilderGBA/discussions/categories/q-a)

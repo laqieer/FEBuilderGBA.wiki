@@ -11,6 +11,7 @@ Welcome to the **FEBuilderGBA** wiki — the comprehensive ROM hacking suite for
 - [Command-Line Interface](Command-Line-Interface) — CLI usage for automation and scripting
 - [Decomp Project Mode](Decomp-Project-Mode) — Use a decompilation source tree as the source of truth
 - [Native Android](Native-Android) — Experimental native Android (Avalonia) port
+- [Native iOS](Native-iOS) — Experimental native iOS / iPadOS (Avalonia) port
 - [Release vs Nightly Build](Release-vs-Nightly-Build) — Which build to use
 - [Finding More Resources Online](MoreData) — Community graphics, music, and animation resources
 - [Reporting Bugs](Reporting-Bugs) — Use the in-app **Report a Bug** tool (auto-fills version/ROM + screenshot)
@@ -34,8 +35,9 @@ Welcome to the **FEBuilderGBA** wiki — the comprehensive ROM hacking suite for
 ## Platforms
 
 - **Windows** — Full-featured WinForms GUI (.NET 9.0) — **stable; bug fixes only**
-- **Cross-platform** — Avalonia GUI (Linux, macOS, Windows) — broad WinForms parity (~93%), still maturing — **preview; receives all new GUI features**
-- **CLI** — Command-line tools for all platforms
+- **Cross-platform desktop** — Avalonia GUI (Linux, macOS, Windows) — broad WinForms parity (~93%), still maturing — **preview; receives all new GUI features**
+- **Mobile** — native **[Android](Native-Android)** (`.apk`) and **[iOS / iPadOS](Native-iOS)** (`.ipa`) builds of the Avalonia GUI — **experimental preview** (build-validated; on-device runtime maturing)
+- **CLI** — Command-line tools for all desktop platforms
 
 > **GUI strategy:** the WinForms GUI is stable (bug fixes only); all new GUI
 > features ship to the cross-platform Avalonia GUI. See **[GUI Strategy](GUI-Strategy)**.

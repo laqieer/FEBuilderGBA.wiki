@@ -2,6 +2,9 @@
 ## Difference
 - Release: built from tags
 - Nightly Build: built from latest code changes
+
+## What each build contains
+A tagged **Release** attaches every platform package: the Windows WinForms `.zip`, per-RID CLI + Avalonia desktop bundles (Linux / macOS / Windows), the native **[Android](Native-Android)** APK, and the native **[iOS](Native-iOS)** unsigned `.ipa` (a soft/advisory asset — attached when the macOS build succeeds). The **Nightly Build** is the Windows core artifact only.
 ## URL
 |URL Region|Release|Nightly Build|
 |---|---|---|
