@@ -24,7 +24,7 @@ dotnet run --project FEBuilderGBA.Avalonia/FEBuilderGBA.Avalonia.csproj
 
 # Or build first, then run the executable
 dotnet build FEBuilderGBA.Avalonia/FEBuilderGBA.Avalonia.csproj
-./FEBuilderGBA.Avalonia/bin/Debug/net9.0/FEBuilderGBA.Avalonia
+./FEBuilderGBA.Avalonia/bin/Debug/net10.0/FEBuilderGBA.Avalonia
 
 # Open a specific ROM
 dotnet run --project FEBuilderGBA.Avalonia/FEBuilderGBA.Avalonia.csproj -- --rom path/to/rom.gba
@@ -197,7 +197,7 @@ Comprehensive map editing: settings, tiles, terrain, style, exit points, and vis
 - **Settings:** MapSettingView (+ FE6, FE7, FE7U variants), MapSettingDifficultyView/DialogView
 - **Map data:** MapChangeView, MapExitPointView, MapPointerView (+ NewPLIST)
 - **Tile animation:** MapTileAnimationView, MapTileAnimation1View, MapTileAnimation2View
-- **Visual editor:** MapEditorView (+ resize, margin, map change dialogs)
+- **Visual editor:** MapEditorView (+ resize, margin, map change dialogs), including deterministic one-click random-map generation with an inline Cancel action; optional external FEMapCreator setup and per-tileset mapping live in Options, generation-time tileset/profile identity resolution and backend work stay off the UI thread and cancellable, Save Mapping re-checks cancellation immediately before durable persistence, external executable/image/generation-data identity is revalidated after FEMapCreator exits, generation fails closed before either backend if the live source grid cannot be decoded, and successful output is rejected unless its cell count matches the map dimensions, every MAR has a complete TSA block in the resolved tileset, and at least two distinct MAR values are present
 - **Style:** MapStyleEditorView (+ append, warning, import options)
 - **Terrain:** MapTerrainNameView, MapTerrainNameEngView, MapTerrainBGLookupView, MapTerrainFloorLookupView
 - **Other:** MapMiniMapTerrainImageView, MapLoadFunctionView, TerrainNameEditorView

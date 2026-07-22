@@ -35,7 +35,7 @@ Welcome to the **FEBuilderGBA** wiki — the comprehensive ROM hacking suite for
 
 ## Platforms
 
-- **Windows** — Full-featured WinForms GUI (.NET 9.0) — **stable; bug fixes only**
+- **Windows** — Full-featured WinForms GUI (.NET 10.0) — **stable; bug fixes only**
 - **Cross-platform desktop** — Avalonia GUI (Linux, macOS, Windows) — broad WinForms parity (~93%), still maturing — **preview; receives all new GUI features**
 - **Mobile** — native **[Android](Native-Android)** (`.apk`) and **[iOS / iPadOS](Native-iOS)** (`.ipa`) builds of the Avalonia GUI — **experimental preview** (build-validated; on-device runtime maturing)
 - **Web** — **[browser build via WebAssembly](Native-Web)**, live at **<https://laqieer.github.io/FEBuilderGBA/>** — **experimental preview**

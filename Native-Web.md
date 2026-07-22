@@ -8,8 +8,8 @@ FEBuilderGBA runs in a **browser** with no install, via **WebAssembly** — the 
 
 ## What it is
 
-- A `FEBuilderGBA.Browser/` head (`net9.0-browser`, `Microsoft.NET.Sdk.WebAssembly`) that **builds a wasm AppBundle** consuming the same Avalonia views as the desktop GUI, deployed to GitHub Pages by [`.github/workflows/pages.yml`](https://github.com/laqieer/FEBuilderGBA/blob/master/.github/workflows/pages.yml).
-- The shared `FEBuilderGBA.Avalonia` project **multi-targets** `net9.0;net9.0-browser` (opt-in `EnableBrowserTarget`, default OFF).
+- A `FEBuilderGBA.Browser/` head (`net10.0-browser`, `Microsoft.NET.Sdk.WebAssembly`) that **builds a wasm AppBundle** consuming the same Avalonia views as the desktop GUI, deployed to GitHub Pages by [`.github/workflows/pages.yml`](https://github.com/laqieer/FEBuilderGBA/blob/master/.github/workflows/pages.yml).
+- The shared `FEBuilderGBA.Avalonia` project **multi-targets** `net10.0;net10.0-browser` (opt-in `EnableBrowserTarget`, default OFF).
 - Built on `FEBuilderGBA.Core` + `FEBuilderGBA.Avalonia`. WinForms is **not** browser-capable and is excluded.
 
 ## Key engineering pieces
@@ -31,7 +31,7 @@ Not in `FEBuilderGBA.sln` (the required desktop `build` check has no `wasm-tools
 dotnet workload install wasm-tools
 dotnet publish FEBuilderGBA.Browser/FEBuilderGBA.Browser.csproj -c Release \
   -p:EnableBrowserTarget=true -p:WasmEnableThreads=false -p:PublishTrimmed=false -p:CompressionEnabled=false
-# serve FEBuilderGBA.Browser/bin/Release/net9.0-browser/publish/wwwroot with any static server
+# serve FEBuilderGBA.Browser/bin/Release/net10.0-browser/publish/wwwroot with any static server
 ```
 
 `-p:EnableBrowserTarget=true` is **required** as a **global** property (NuGet restore's static graph ignores the `ProjectReference` `AdditionalProperties`, else `NETSDK1005` — same as the android/iOS heads).

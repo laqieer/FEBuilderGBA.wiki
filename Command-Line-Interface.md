@@ -130,4 +130,4 @@ FEBuilderGBA can treat a decompilation **source tree** as the source of truth in
 
 ## Android
 
-There is no separate Android *CLI* — the Android port is a **native GUI** build of the Avalonia frontend. See [Native Android](Native-Android) and [`docs/ANDROID.md`](https://github.com/laqieer/FEBuilderGBA/blob/master/docs/ANDROID.md) for building the APK. The CLI itself runs on any platform with the .NET 9 runtime.
+There is no separate Android *CLI* — the Android port is a **native GUI** build of the Avalonia frontend. See [Native Android](Native-Android) and [`docs/ANDROID.md`](https://github.com/laqieer/FEBuilderGBA/blob/master/docs/ANDROID.md) for building the APK. The CLI itself runs on any platform with the .NET 10 runtime.

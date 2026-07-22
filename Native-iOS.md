@@ -7,12 +7,12 @@ FEBuilderGBA has an experimental **native iOS / iPadOS port** built on the cross
 ## What it is
 
 - A `FEBuilderGBA.iOS/` application head (`AppDelegate : AvaloniaAppDelegate<App>`) that **builds and packages an `.ipa`** consuming the same Avalonia views as the desktop GUI.
-- The shared `FEBuilderGBA.Avalonia` project **multi-targets** `net9.0;net9.0-ios`.
+- The shared `FEBuilderGBA.Avalonia` project **multi-targets** `net10.0;net10.0-ios`.
 - Built on top of `FEBuilderGBA.Core` (platform-independent) + `FEBuilderGBA.Avalonia` (shared UI). WinForms is **not** iOS-capable and is excluded.
 
 ## Multi-target opt-in (`EnableIosTarget`)
 
-The iOS target framework is **opt-in and OFF by default**, so the desktop solution and all desktop CI keep seeing `net9.0` only and are completely untouched (mirrors Android's `EnableAndroidTarget`):
+The iOS target framework is **opt-in and OFF by default**, so the desktop solution and all desktop CI keep seeing `net10.0` only and are completely untouched (mirrors Android's `EnableAndroidTarget`):
 
 ```bash
 dotnet workload install ios

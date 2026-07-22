@@ -7,12 +7,12 @@ FEBuilderGBA has an experimental **native Android port** built on the cross-plat
 ## What it is
 
 - A `FEBuilderGBA.Android/` application head that **builds and packages a signed APK** consuming the same Avalonia views as the desktop GUI.
-- The shared `FEBuilderGBA.Avalonia` project **multi-targets** `net9.0;net9.0-android`.
+- The shared `FEBuilderGBA.Avalonia` project **multi-targets** `net10.0;net10.0-android`.
 - Built on top of `FEBuilderGBA.Core` (platform-independent) + `FEBuilderGBA.Avalonia` (shared UI). WinForms is **not** Android-capable and is excluded.
 
 ## Multi-target opt-in (`EnableAndroidTarget`)
 
-The android target framework is **opt-in and OFF by default**, so the desktop solution and all desktop CI keep seeing `net9.0` only and are completely untouched:
+The android target framework is **opt-in and OFF by default**, so the desktop solution and all desktop CI keep seeing `net10.0` only and are completely untouched:
 
 ```bash
 dotnet workload install android
@@ -32,7 +32,7 @@ The `-p:EnableAndroidTarget=true` global property is required so NuGet restore c
 
 ## Render parity is emulator-validated in CI
 
-The rendering pipeline is validated **byte-identical** on a real Android emulator. The CI workflow `android-emulator-parity.yml` runs the SkiaSharp render byte-parity + version-guard tests on an **API-34 `x86_64` emulator** on every push/PR to master, using a direct reflection test runner (.NET 9 Android embeds test assemblies as `.so`, so xUnit's on-disk discovery doesn't apply). A second advisory workflow (`android.yml`) builds the APK and uploads it as an artifact. Both are **non-blocking** by design (separate job contexts from the required `build` check) so a slow/flaky Android job can never block a desktop PR merge.
+The rendering pipeline is validated **byte-identical** on a real Android emulator. The CI workflow `android-emulator-parity.yml` runs the SkiaSharp render byte-parity + version-guard tests on an **API-34 `x86_64` emulator** on every push/PR to master, using a direct reflection test runner (.NET 10 Android embeds test assemblies as `.so`, so xUnit's on-disk discovery doesn't apply). A second advisory workflow (`android.yml`) builds the APK and uploads it as an artifact. Both are **non-blocking** by design (separate job contexts from the required `build` check) so a slow/flaky Android job can never block a desktop PR merge.
 
 ## Current limitations
 

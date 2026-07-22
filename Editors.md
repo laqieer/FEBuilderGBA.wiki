@@ -43,7 +43,7 @@ FEBuilderGBA provides specialized editors for every aspect of the Fire Emblem GB
 
 | Editor | Description |
 |--------|-------------|
-| **Map Editor** | Visual tile-based map editing |
+| **Map Editor** | Visual tile-based editing with deterministic one-click random-map generation and inline cancellation; optional FEMapCreator integration is configured in Options, keeps generation-time tileset/profile identity resolution and backend execution off the UI thread, re-checks Save Mapping cancellation at the durable-write boundary, revalidates external executable/image/generation-data identity after FEMapCreator exits, and is not bundled; generation fails closed before either backend if the live source grid cannot be decoded, and successful output must match the map dimensions with every MAR backed by a complete TSA block and at least two distinct MAR values |
 | **Map Pointer** | Map data pointer management (PLIST) |
 | **Map Setting** | Chapter configuration (objectives, weather, music) |
 | **Map Change** | Map change events (villages, doors, etc.) |
